@@ -1,0 +1,11 @@
+Categories:
+  - Connectivity
+License: AGPL-3.0-only
+SourceCode: https://github.com/OSS-App-Forks/Signal-Android/tree/amoled-black
+
+Name: Signal Black
+Summary: Unofficial Signal build with a true-black theme
+Description: |
+  This fork uses pure black for Dark mode and for System default at night.
+  It installs alongside the official app with its own data and settings.
+  This build is not published or supported by Signal.

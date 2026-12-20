@@ -485,6 +485,7 @@ android {
 
     create("prod") {
       dimension = "environment"
+      applicationIdSuffix = ".black"
 
       isDefault = true
 
