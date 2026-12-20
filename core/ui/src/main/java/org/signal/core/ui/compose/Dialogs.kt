@@ -53,10 +53,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
@@ -112,7 +112,8 @@ object Dialogs {
 
   object Defaults {
     val shape: Shape @Composable get() = RoundedCornerShape(28.dp)
-    val containerColor: Color @Composable get() = SignalTheme.colors.colorSurface1
+    val containerColor: Color @Composable get() = SignalTheme.colors.dialogSurfaceOverride.takeOrElse { SignalTheme.colors.colorSurface1 }
+    val customDialogColor: Color @Composable get() = SignalTheme.colors.dialogSurfaceOverride.takeOrElse { MaterialTheme.colorScheme.surface }
     val iconContentColor: Color @Composable get() = MaterialTheme.colorScheme.onSurface
     val titleContentColor: Color @Composable get() = MaterialTheme.colorScheme.onSurface
     val textContentColor: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
@@ -549,13 +550,9 @@ object Dialogs {
       properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
       Surface(
-        modifier = Modifier
-          .fillMaxWidth(fraction = 0.75f)
-          .background(
-            color = SignalTheme.colors.colorSurface2,
-            shape = AlertDialogDefaults.shape
-          )
-          .clip(AlertDialogDefaults.shape)
+        modifier = Modifier.fillMaxWidth(fraction = 0.75f),
+        color = Defaults.customDialogColor,
+        shape = AlertDialogDefaults.shape
       ) {
         Column {
           Box(
@@ -615,13 +612,9 @@ object Dialogs {
       properties = properties
     ) {
       Surface(
-        modifier = Modifier
-          .heightIn(min = 0.dp, max = getScreenHeight() - 200.dp)
-          .background(
-            color = SignalTheme.colors.colorSurface2,
-            shape = AlertDialogDefaults.shape
-          )
-          .clip(AlertDialogDefaults.shape)
+        modifier = Modifier.heightIn(min = 0.dp, max = getScreenHeight() - 200.dp),
+        color = Defaults.customDialogColor,
+        shape = AlertDialogDefaults.shape
       ) {
         LazyColumn(modifier = Modifier.padding(vertical = 8.dp)) {
           items(count = options.size) { index ->
@@ -739,13 +732,9 @@ object Dialogs {
       properties = properties
     ) {
       Surface(
-        modifier = Modifier
-          .heightIn(min = 0.dp, max = getScreenHeight() - 200.dp)
-          .background(
-            color = SignalTheme.colors.colorSurface2,
-            shape = AlertDialogDefaults.shape
-          )
-          .clip(AlertDialogDefaults.shape)
+        modifier = Modifier.heightIn(min = 0.dp, max = getScreenHeight() - 200.dp),
+        color = Defaults.customDialogColor,
+        shape = AlertDialogDefaults.shape
       ) {
         Column {
           Text(
@@ -834,13 +823,9 @@ object Dialogs {
       properties = properties
     ) {
       Surface(
-        modifier = Modifier
-          .heightIn(min = 0.dp, max = getScreenHeight() - 200.dp)
-          .background(
-            color = SignalTheme.colors.colorSurface2,
-            shape = AlertDialogDefaults.shape
-          )
-          .clip(AlertDialogDefaults.shape)
+        modifier = Modifier.heightIn(min = 0.dp, max = getScreenHeight() - 200.dp),
+        color = Defaults.customDialogColor,
+        shape = AlertDialogDefaults.shape
       ) {
         Column {
           Text(
@@ -966,13 +951,9 @@ object Dialogs {
       )
     ) {
       Surface(
-        modifier = Modifier
-          .fillMaxWidth(fraction = 0.75f)
-          .background(
-            color = SignalTheme.colors.colorSurface2,
-            shape = AlertDialogDefaults.shape
-          )
-          .clip(AlertDialogDefaults.shape)
+        modifier = Modifier.fillMaxWidth(fraction = 0.75f),
+        color = Defaults.customDialogColor,
+        shape = AlertDialogDefaults.shape
       ) {
         Column(modifier = Modifier.padding(24.dp)) {
           if (title.isNotEmpty()) {

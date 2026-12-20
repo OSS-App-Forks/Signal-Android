@@ -726,6 +726,8 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     companion object {
       @JvmStatic
       fun deserialize(value: String): Theme {
+        // Earlier builds of this fork stored the black palette as a separate theme.
+        if (value == "amoled") return DARK
         return entries.firstOrNull { it.value == value } ?: throw IllegalArgumentException("Unrecognized value $value")
       }
     }

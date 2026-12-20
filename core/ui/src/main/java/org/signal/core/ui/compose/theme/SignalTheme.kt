@@ -151,17 +151,21 @@ private val lightExtendedColors = ExtendedColors(
   colorAlertDisabled = Color(0x80EF5350)
 )
 
+// Keep raised controls and dialogs distinct from the black canvas, even without shadows.
+private val darkDialogSurface = Color(0xFF212329)
 private val darkExtendedColors = ExtendedColors(
+  colorAppBar = Color.Black,
+  dialogSurfaceOverride = darkDialogSurface,
   neutralSurface = Color(0x14FFFFFF),
   neutralFill = Color(0x33FFFFFF),
   colorOnCustom = Color(0xFFFFFFFF),
   colorOnCustomVariant = Color(0x18FFFFFF),
   colorSecondaryContainer1 = Color(0xFF585C6D),
-  colorSurface1 = Color(0xFF23242A),
-  colorSurface2 = Color(0xFF272A31),
-  colorSurface3 = Color(0xFF2C2F37),
-  colorSurface4 = Color(0xFF2E3039),
-  colorSurface5 = Color(0xFF31343E),
+  colorSurface1 = Color(0xFF111215),
+  colorSurface2 = Color(0xFF191B20),
+  colorSurface3 = darkDialogSurface,
+  colorSurface4 = Color(0xFF282B32),
+  colorSurface5 = Color(0xFF30333C),
   colorSurfaceVariantFill = Color(0x33FFFFFF),
   colorTransparent1 = Color(0x0AFFFFFF),
   colorTransparent2 = Color(0x1FFFFFFF),
@@ -188,11 +192,16 @@ private val darkColorScheme = darkColorScheme(
   primaryContainer = Color(0xFF464B5C),
   secondary = Color(0xFFC1C6DD),
   secondaryContainer = Color(0xFF414659),
-  surface = Color(0xFF1B1C1F),
-  surfaceContainerLow = Color(0xFF23242A),
-  surfaceContainerHighest = Color(0xFF303133),
-  surfaceVariant = Color(0xFF303133),
-  background = Color(0xFF1B1C1F),
+  surface = Color.Black,
+  surfaceDim = Color.Black,
+  surfaceContainerLowest = Color.Black,
+  surfaceContainerLow = darkExtendedColors.colorSurface1,
+  surfaceContainer = darkExtendedColors.colorSurface2,
+  surfaceContainerHigh = darkExtendedColors.colorSurface3,
+  surfaceContainerHighest = darkExtendedColors.colorSurface4,
+  surfaceBright = darkExtendedColors.colorSurface5,
+  surfaceVariant = darkExtendedColors.colorSurface4,
+  background = Color.Black,
   error = Color(0xFFFFB4A9),
   errorContainer = Color(0xFF930006),
   onPrimary = Color(0xFF1E2438),
@@ -206,7 +215,7 @@ private val darkColorScheme = darkColorScheme(
 )
 
 private val lightSnackbarColors = SnackbarColors(
-  color = darkColorScheme.surface,
+  color = Color(0xFF1B1C1F),
   contentColor = darkColorScheme.onSurface,
   actionColor = darkColorScheme.primary,
   actionContentColor = darkColorScheme.primary,

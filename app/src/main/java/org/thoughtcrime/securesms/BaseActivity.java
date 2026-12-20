@@ -3,6 +3,7 @@ package org.thoughtcrime.securesms;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
@@ -37,6 +38,10 @@ public abstract class BaseActivity extends AppCompatActivity {
     AppStartup.getInstance().onCriticalRenderEventStart();
     logEvent("onCreate()");
     EdgeToEdge.enable(this);
+    if (Build.VERSION.SDK_INT >= 29 && ConfigurationUtil.getNightModeConfiguration(this) == Configuration.UI_MODE_NIGHT_YES) {
+      // Avoid the system contrast scrim tinting the black three-button navigation bar.
+      getWindow().setNavigationBarContrastEnforced(false);
+    }
     super.onCreate(savedInstanceState);
     AppStartup.getInstance().onCriticalRenderEventEnd();
   }

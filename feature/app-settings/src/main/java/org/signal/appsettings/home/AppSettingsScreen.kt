@@ -118,7 +118,7 @@ fun AppSettingsScreen(
     },
     containerColor = containerColor,
     contentColor = contentColor,
-    scrolledContainerColor = if (rememberIsSplitPaneSettings()) SignalTheme.colors.colorSurface1 else SignalTheme.colors.colorSurface2,
+    scrolledContainerColor = if (rememberIsSplitPaneSettings()) SignalTheme.colors.colorSurface1 else SignalTheme.colors.colorAppBar,
     expandableTitle = true,
     modifier = modifier
   ) { contentPadding ->

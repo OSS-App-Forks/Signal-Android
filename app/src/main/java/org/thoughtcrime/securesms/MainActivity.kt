@@ -57,12 +57,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -192,7 +190,6 @@ import org.thoughtcrime.securesms.util.TopToastPopup
 import org.whispersystems.signalservice.api.websocket.WebSocketConnectionState
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import org.signal.core.ui.R as CoreUiR
 
 class MainActivity :
   PassphraseRequiredActivity(),
@@ -441,12 +438,11 @@ class MainActivity :
         val detailLocation by mainNavigationViewModel.detailLocation.collectAsStateWithLifecycle()
         val isConversationFullscreen = !isSplitPane && detailLocation is MainDetailRoute.Conversation
 
-        val context = LocalContext.current
         val isDarkTheme = isSystemInDarkTheme()
         val navBarColor = when {
           isSplitPane -> SignalTheme.colors.colorSurface1.toArgb()
           isConversationFullscreen -> Color.Transparent.toArgb()
-          else -> ContextCompat.getColor(context, CoreUiR.color.signal_colorSurface2)
+          else -> SignalTheme.colors.colorAppBar.toArgb()
         }
 
         LaunchedEffect(isDarkTheme, navBarColor) {
@@ -647,7 +643,7 @@ class MainActivity :
           Column(
             modifier = Modifier
               .clip(contentLayoutData.navigationBarShape)
-              .background(color = SignalTheme.colors.colorSurface2)
+              .background(color = SignalTheme.colors.colorAppBar)
           ) {
             MainNavigationBar(
               state = mainNavigationState,

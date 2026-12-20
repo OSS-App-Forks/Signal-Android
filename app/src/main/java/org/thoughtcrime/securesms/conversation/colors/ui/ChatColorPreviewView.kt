@@ -140,10 +140,10 @@ class ChatColorPreviewView @JvmOverloads constructor(
       wallpaperDim.alpha = 0f
     }
 
-    val backgroundColor = if (chatWallpaper != null) {
-      R.color.conversation_item_recv_bubble_color_wallpaper
-    } else {
-      R.color.signal_background_secondary
+    val backgroundColor = when {
+      chatWallpaper != null -> R.color.conversation_item_recv_bubble_color_wallpaper
+      ThemeUtil.isDarkTheme(context) -> R.color.conversation_item_recv_bubble_color_normal
+      else -> R.color.signal_background_secondary
     }
 
     listOf(recv1, recv2).forEach {

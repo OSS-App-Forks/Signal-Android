@@ -25,6 +25,7 @@
     <color name="signal_colorOnCustom">@color/signal_dark_colorOnCustom</color>
     <color name="signal_colorOnCustomVariant">@color/signal_dark_colorOnCustomVariant</color>
 
+    <color name="signal_colorAppBar">@color/signal_dark_colorSurface</color>
     <color name="signal_colorSurface1">@color/signal_dark_colorSurface1</color>
     <color name="signal_colorSurface2">@color/signal_dark_colorSurface2</color>
     <color name="signal_colorSurface3">@color/signal_dark_colorSurface3</color>
@@ -53,15 +54,15 @@
 
     <!-- Core color alpha variants -->
     <color name="signal_colorSecondaryContainer_12">#1F414659</color>
-    <color name="signal_colorSurface_60">#991B1C1F</color>
-    <color name="signal_colorSurfaceVariant_38">#61303133</color>
-    <color name="signal_colorSurfaceVariant_64">#A3303133</color>
+    <color name="signal_colorSurface_60">#99000000</color>
+    <color name="signal_colorSurfaceVariant_38">#61282B32</color>
+    <color name="signal_colorSurfaceVariant_64">#A3282B32</color>
     <color name="signal_colorOnSurface_12">#1FE2E1E5</color>
     <color name="signal_colorOnSurface_50">#80E2E1E5</color>
     <color name="signal_colorOnSurfaceVariant_60">#99BEBFC5</color>
     <color name="signal_colorOnBackground_60">#99E2E1E5</color>
     <color name="signal_colorOutline_38">#615C5E65</color>
-    <color name="signal_colorBackground_0">#001B1C1F</color>
+    <color name="signal_colorBackground_0">#00000000</color>
 
     <!-- Core color alpha variants without alpha channel -->
     <color name="signal_colorSurfaceVariant_16_no_alpha">#3F4249</color>

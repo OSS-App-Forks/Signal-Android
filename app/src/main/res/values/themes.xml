@@ -260,7 +260,14 @@
         <item name="colorSecondaryContainer">@color/signal_colorSecondaryContainer</item>
         <item name="colorSurface">@color/signal_colorSurface</item>
         <item name="colorSurfaceVariant">@color/signal_colorSurfaceVariant</item>
-        <item name="colorSurfaceContainer">@color/signal_colorSurface</item>
+        <item name="android:colorBackground">@color/signal_colorBackground</item>
+        <item name="colorSurfaceDim">@color/signal_colorSurface</item>
+        <item name="colorSurfaceContainerLowest">@color/signal_colorSurface</item>
+        <item name="colorSurfaceContainerLow">@color/signal_colorSurface1</item>
+        <item name="colorSurfaceContainer">@color/signal_colorSurface2</item>
+        <item name="colorSurfaceContainerHigh">@color/signal_colorSurface3</item>
+        <item name="colorSurfaceContainerHighest">@color/signal_colorSurface4</item>
+        <item name="colorSurfaceBright">@color/signal_colorSurface5</item>
         <item name="colorOnPrimary">@color/signal_colorOnPrimary</item>
         <item name="colorOnPrimaryContainer">@color/signal_colorOnPrimaryContainer</item>
         <item name="colorOnSecondary">@color/signal_colorOnSecondary</item>

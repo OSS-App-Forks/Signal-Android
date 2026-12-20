@@ -12,6 +12,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.animation.ArgbEvaluatorCompat
 import com.google.android.material.appbar.AppBarLayout
+import org.signal.core.ui.util.ThemeUtil
 import org.signal.core.ui.view.Stub
 import org.signal.core.ui.R as CoreUiR
 
@@ -40,8 +41,8 @@ open class Material3OnScrollHelper(
   }
 
   open val activeColorSet: ColorSet = ColorSet(
-    toolbarColorRes = CoreUiR.color.signal_colorSurface2,
-    chatFolderColorRes = CoreUiR.color.signal_colorBackground
+    toolbarColorRes = CoreUiR.color.signal_colorAppBar,
+    chatFolderColorRes = if (ThemeUtil.isDarkTheme(activity)) CoreUiR.color.signal_colorSurface2 else CoreUiR.color.signal_colorBackground
   )
   open val inactiveColorSet: ColorSet = ColorSet(
     toolbarColorRes = CoreUiR.color.signal_colorBackground,

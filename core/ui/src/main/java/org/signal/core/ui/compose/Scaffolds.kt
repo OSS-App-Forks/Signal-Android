@@ -167,7 +167,7 @@ object Scaffolds {
     navigationContentDescription: String? = null,
     containerColor: Color = MaterialTheme.colorScheme.background,
     contentColor: Color = MaterialTheme.colorScheme.contentColorFor(containerColor).takeOrElse { MaterialTheme.colorScheme.onSurface },
-    scrolledContainerColor: Color = SignalTheme.colors.colorSurface2,
+    scrolledContainerColor: Color = SignalTheme.colors.colorAppBar,
     titleContent: @Composable (Float, String) -> Unit = { _, title ->
       Text(text = title, style = MaterialTheme.typography.titleLarge.copy(hyphens = Hyphens.Auto))
     },
@@ -235,7 +235,7 @@ object Scaffolds {
     scrollBehavior: TopAppBarScrollBehavior,
     navigationContentDescription: String? = null,
     containerColor: Color = MaterialTheme.colorScheme.background,
-    scrolledContainerColor: Color = SignalTheme.colors.colorSurface2,
+    scrolledContainerColor: Color = SignalTheme.colors.colorAppBar,
     actions: @Composable RowScope.() -> Unit = {}
   ) {
     LargeTopAppBar(
@@ -276,7 +276,7 @@ object Scaffolds {
     navigationIcon: ImageVector?,
     navigationContentDescription: String? = null,
     containerColor: Color = MaterialTheme.colorScheme.surface,
-    scrolledContainerColor: Color = SignalTheme.colors.colorSurface2,
+    scrolledContainerColor: Color = SignalTheme.colors.colorAppBar,
     actions: @Composable RowScope.() -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
   ) {
@@ -312,7 +312,7 @@ object Scaffolds {
     titleContent: @Composable (Float, String) -> Unit,
     navigationIconContent: @Composable () -> Unit,
     containerColor: Color = MaterialTheme.colorScheme.surface,
-    scrolledContainerColor: Color = SignalTheme.colors.colorSurface2,
+    scrolledContainerColor: Color = SignalTheme.colors.colorAppBar,
     actions: @Composable RowScope.() -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
   ) {

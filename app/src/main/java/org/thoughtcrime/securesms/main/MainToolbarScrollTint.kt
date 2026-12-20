@@ -8,14 +8,14 @@ package org.thoughtcrime.securesms.main
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.res.colorResource
-import org.signal.core.ui.R as CoreUiR
+import org.signal.core.ui.compose.theme.SignalTheme
 
 private const val SCROLL_TINT_DURATION_MS = 200
 
@@ -42,9 +42,11 @@ class ScrollTint internal constructor(
  */
 @Composable
 fun rememberScrollTint(isScrolled: Boolean): ScrollTint {
-  val progress = animateFloatAsState(targetValue = if (isScrolled) 1f else 0f, animationSpec = tween(durationMillis = SCROLL_TINT_DURATION_MS), label = "scroll-tint")
-  val restColor = colorResource(CoreUiR.color.signal_colorBackground)
-  val scrolledColor = colorResource(CoreUiR.color.signal_colorSurface2)
+  val restColor = MaterialTheme.colorScheme.background
+  // When the bar stays black, the selected folder must keep its raised fill rather than invert to black.
+  val tintOnScroll = isScrolled && SignalTheme.colors.colorAppBar != restColor
+  val progress = animateFloatAsState(targetValue = if (tintOnScroll) 1f else 0f, animationSpec = tween(durationMillis = SCROLL_TINT_DURATION_MS), label = "scroll-tint")
+  val scrolledColor = SignalTheme.colors.colorSurface2
 
   return remember(progress, restColor, scrolledColor) { ScrollTint(progress, restColor, scrolledColor) }
 }
