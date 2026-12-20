@@ -1,0 +1,11 @@
+Categories:
+  - Connectivity
+License: AGPL-3.0-only
+SourceCode: https://github.com/OSS-App-Forks/Signal-Android/tree/amoled-black
+
+Name: Signal AMOLED
+Summary: Unofficial Signal build with a true-black theme
+Description: |
+  This fork adds an AMOLED black theme to Signal for Android.
+  It installs alongside the official app as a separate application with its own data.
+  This build is not published or supported by Signal.

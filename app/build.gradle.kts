@@ -395,7 +395,8 @@ android {
       isDefault = false
       isMinifyEnabled = false
       matchingFallbacks += "release"
-      signingConfig = signingConfigs.getByName("debug")
+      // F-Droid signs the unsigned APK after the build. Keep local installs unchanged.
+      signingConfig = if (providers.gradleProperty("fdroidUnsigned").isPresent) null else signingConfigs.getByName("debug")
       applicationIdSuffix = ".amoled"
       buildConfigField("String", "BUILD_VARIANT_TYPE", "\"Amoled\"")
     }
