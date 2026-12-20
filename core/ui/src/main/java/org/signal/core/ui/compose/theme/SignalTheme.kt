@@ -9,15 +9,19 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import org.signal.core.ui.CoreUiDependencies
+import org.signal.core.ui.R
 import org.signal.core.ui.compose.ProvideIncognitoKeyboard
+import org.signal.core.ui.util.ThemeUtil
 
 /**
  * Headings and labels hyphenate a word too long for its line, rather than breaking it at an arbitrary letter. This also
@@ -227,13 +231,48 @@ fun SignalTheme(
   incognitoKeyboardEnabled: Boolean = CoreUiDependencies.isIncognitoKeyboardEnabled,
   content: @Composable () -> Unit
 ) {
-  val extendedColors = if (isDarkMode) darkExtendedColors else lightExtendedColors
+  val context = LocalContext.current
+  val amoled = isDarkMode && remember(context) { ThemeUtil.isAmoled(context) }
+  val extendedColors = when {
+    !isDarkMode -> lightExtendedColors
+    amoled -> remember(context) {
+      val dialogSurface = Color(context.getColor(R.color.signal_amoled_colorSurface3))
+      darkExtendedColors.copy(
+        colorAppBar = Color.Black,
+        dialogSurfaceOverride = dialogSurface,
+        colorSurface1 = Color(context.getColor(R.color.signal_amoled_colorSurface1)),
+        colorSurface2 = Color(context.getColor(R.color.signal_amoled_colorSurface2)),
+        colorSurface3 = dialogSurface,
+        colorSurface4 = Color(context.getColor(R.color.signal_amoled_colorSurface4)),
+        colorSurface5 = Color(context.getColor(R.color.signal_amoled_colorSurface5))
+      )
+    }
+    else -> darkExtendedColors
+  }
+  val colorScheme = when {
+    !isDarkMode -> lightColorScheme
+    amoled -> remember(extendedColors) {
+      darkColorScheme.copy(
+        background = Color.Black,
+        surface = Color.Black,
+        surfaceDim = Color.Black,
+        surfaceContainerLowest = Color.Black,
+        surfaceContainerLow = extendedColors.colorSurface1,
+        surfaceContainer = extendedColors.colorSurface2,
+        surfaceContainerHigh = extendedColors.colorSurface3,
+        surfaceContainerHighest = extendedColors.colorSurface4,
+        surfaceBright = extendedColors.colorSurface5,
+        surfaceVariant = extendedColors.colorSurface4
+      )
+    }
+    else -> darkColorScheme
+  }
   val snackbarColors = if (isDarkMode) darkSnackbarColors else lightSnackbarColors
 
   ProvideIncognitoKeyboard(enabled = incognitoKeyboardEnabled) {
     CompositionLocalProvider(LocalExtendedColors provides extendedColors, LocalSnackbarColors provides snackbarColors) {
       MaterialTheme(
-        colorScheme = if (isDarkMode) darkColorScheme else lightColorScheme,
+        colorScheme = colorScheme,
         typography = typography,
         content = content
       )

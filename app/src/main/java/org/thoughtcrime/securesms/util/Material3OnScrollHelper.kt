@@ -12,6 +12,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.animation.ArgbEvaluatorCompat
 import com.google.android.material.appbar.AppBarLayout
+import org.signal.core.ui.util.ThemeUtil
 import org.signal.core.ui.view.Stub
 import org.signal.core.ui.R as CoreUiR
 
@@ -39,14 +40,13 @@ open class Material3OnScrollHelper(
     }
   }
 
-  open val activeColorSet: ColorSet = ColorSet(
-    toolbarColorRes = CoreUiR.color.signal_colorSurface2,
-    chatFolderColorRes = CoreUiR.color.signal_colorBackground
-  )
-  open val inactiveColorSet: ColorSet = ColorSet(
-    toolbarColorRes = CoreUiR.color.signal_colorBackground,
-    chatFolderColorRes = CoreUiR.color.signal_colorSurface2
-  )
+  private val amoled = ThemeUtil.isAmoled(activity)
+  protected val surface = if (amoled) android.R.color.black else CoreUiR.color.signal_colorBackground
+  protected val scrolledSurface = ThemeUtil.getAppBarColorRes(activity)
+  private val folderSurface = if (amoled) CoreUiR.color.signal_amoled_colorSurface2 else CoreUiR.color.signal_colorSurface2
+
+  open val activeColorSet: ColorSet = ColorSet(toolbarColorRes = scrolledSurface, chatFolderColorRes = if (amoled) folderSurface else surface)
+  open val inactiveColorSet: ColorSet = ColorSet(toolbarColorRes = surface, chatFolderColorRes = folderSurface)
 
   private var animator: ValueAnimator? = null
   private var active: Boolean? = null

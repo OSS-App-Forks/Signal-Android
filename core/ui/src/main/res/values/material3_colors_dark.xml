@@ -49,4 +49,10 @@
     <color name="signal_dark_colorSurface_87">#DE1B1C1F</color>
     <color name="signal_dark_colorSurface5_80">#CC31343E</color>
     <color name="signal_dark_colorSurfaceVariant_92">#EB303133</color>
+
+    <color name="signal_amoled_colorSurface1">#111215</color>
+    <color name="signal_amoled_colorSurface2">#191B20</color>
+    <color name="signal_amoled_colorSurface3">#212329</color>
+    <color name="signal_amoled_colorSurface4">#282B32</color>
+    <color name="signal_amoled_colorSurface5">#30333C</color>
 </resources>

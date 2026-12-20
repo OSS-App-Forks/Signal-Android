@@ -68,7 +68,8 @@ fun MainNavigationBar(
   onDestinationSelected: (MainListRoute) -> Unit
 ) {
   NavigationBar(
-    containerColor = SignalTheme.colors.colorSurface2,
+    containerColor = SignalTheme.colors.colorAppBar,
+    tonalElevation = 0.dp,
     contentColor = MaterialTheme.colorScheme.onSurface,
     modifier = Modifier.height(if (state.compact) 48.dp else 80.dp),
     windowInsets = WindowInsets(0, 0, 0, 0)

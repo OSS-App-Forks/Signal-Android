@@ -28,6 +28,9 @@ public final class SplashScreenUtil {
       case DARK:
         activity.getSplashScreen().setSplashScreenTheme(R.style.Theme_Signal_DayNight_NoActionBar_DarkSplash);
         break;
+      case AMOLED:
+        activity.getSplashScreen().setSplashScreenTheme(R.style.Theme_Signal_DayNight_NoActionBar_AmoledSplash);
+        break;
       case SYSTEM:
         activity.getSplashScreen().setSplashScreenTheme(Resources.ID_NULL);
         break;

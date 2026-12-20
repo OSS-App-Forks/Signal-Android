@@ -284,7 +284,10 @@ object AccountDataArchiveProcessor {
     SignalStore.backup.optimizeStorage = !importState.backupMode.isLinkAndSync && settings.optimizeOnDeviceStorage
     SignalStore.backup.backupTier = MessageBackupTier.fromBackupLevel(settings.backupTier)
     SignalStore.settings.sentMediaQuality = settings.defaultSentMediaQuality.toLocalSentMediaQuality()
-    SignalStore.settings.theme = settings.appTheme.toLocalTheme()
+    // Keep the companion's own appearance when importing the primary device's history.
+    if (!Environment.IS_AMOLED || !importState.backupMode.isLinkAndSync) {
+      SignalStore.settings.theme = settings.appTheme.toLocalTheme()
+    }
     SignalStore.settings.callDataMode = settings.callsUseLessDataSetting.toLocalCallDataMode()
     SignalStore.settings.automaticVerificationEnabled = settings.allowAutomaticKeyVerification
     SignalStore.settings.setUnreadBadgeType(settings.unreadBadgeType.value)
@@ -527,7 +530,8 @@ object AccountDataArchiveProcessor {
     return when (this) {
       SettingsValues.Theme.SYSTEM -> AccountData.AppTheme.SYSTEM
       SettingsValues.Theme.LIGHT -> AccountData.AppTheme.LIGHT
-      SettingsValues.Theme.DARK -> AccountData.AppTheme.DARK
+      // The backup format has no separate AMOLED theme.
+      SettingsValues.Theme.DARK, SettingsValues.Theme.AMOLED -> AccountData.AppTheme.DARK
     }
   }
 

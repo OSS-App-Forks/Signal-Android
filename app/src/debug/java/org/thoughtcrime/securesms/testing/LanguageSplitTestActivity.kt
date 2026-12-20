@@ -10,6 +10,7 @@ import androidx.activity.compose.setContent
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.thoughtcrime.securesms.BaseActivity
 import org.thoughtcrime.securesms.components.settings.app.appearance.AppearanceSettingsEntry
+import org.thoughtcrime.securesms.components.settings.app.recreateOnThemeChange
 
 /**
  * Hosts the appearance settings screen outside the registration gate, so the language picker can be used on an
@@ -19,6 +20,7 @@ import org.thoughtcrime.securesms.components.settings.app.appearance.AppearanceS
 class LanguageSplitTestActivity : BaseActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    recreateOnThemeChange()
     setContent {
       SignalTheme {
         AppearanceSettingsEntry(parentEventEmitter = {})

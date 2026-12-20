@@ -136,6 +136,7 @@ import org.signal.core.ui.getWindowSizeClass
 import org.signal.core.ui.isSplitPane
 import org.signal.core.ui.logging.LoggingFragment
 import org.signal.core.ui.permissions.Permissions
+import org.signal.core.ui.util.ThemeUtil
 import org.signal.core.ui.util.ViewUtil
 import org.signal.core.ui.view.Stub
 import org.signal.core.ui.viewModel
@@ -2481,19 +2482,10 @@ class ConversationFragment :
   }
 
   private fun setNavBarBackgroundColor(hasWallpaper: Boolean) {
-    val navColor = if (hasWallpaper) {
-      R.color.conversation_navigation_wallpaper
-    } else {
-      CoreUiR.color.signal_colorBackground
-    }
-
-    chatScrims.navigationBarColor = ContextCompat.getColor(requireContext(), navColor)
-    chatScrims.attachmentKeyboardColor = androidx.compose.ui.graphics.Color(
-      ContextCompat.getColor(
-        requireContext(),
-        if (hasWallpaper) R.color.wallpaper_compose_background else R.color.signal_background_primary
-      )
-    )
+    val context = requireContext()
+    val surface = ThemeUtil.getSurfaceColor(context)
+    chatScrims.navigationBarColor = if (hasWallpaper) context.getColor(R.color.conversation_navigation_wallpaper) else surface
+    chatScrims.attachmentKeyboardColor = ComposeColor(if (hasWallpaper) context.getColor(R.color.wallpaper_compose_background) else surface)
   }
 
   private fun presentChatColors(chatColors: ChatColors) {

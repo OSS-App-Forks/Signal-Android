@@ -73,6 +73,7 @@ val selectableVariants = listOf(
   "nightlyProdRelease",
   "nightlyStagingRelease",
   "playProdDebug",
+  "playProdAmoled",
   "playProdSpinner",
   "playProdCanary",
   "playProdPerf",
@@ -388,6 +389,17 @@ android {
       buildConfigField("String", "BUILD_VARIANT_TYPE", "\"Release\"")
     }
 
+    // Locally signed, non-debuggable companion that can coexist with the Play Store app.
+    create("amoled") {
+      initWith(getByName("release"))
+      isDefault = false
+      isMinifyEnabled = false
+      matchingFallbacks += "release"
+      signingConfig = signingConfigs.getByName("debug")
+      applicationIdSuffix = ".amoled"
+      buildConfigField("String", "BUILD_VARIANT_TYPE", "\"Amoled\"")
+    }
+
     create("spinner") {
       initWith(getByName("debug"))
       isDefault = false
@@ -572,7 +584,7 @@ androidComponents {
     }
 
     // Include the test-only library on non-release builds.
-    if (variant.buildType == "release") {
+    if (variant.buildType == "release" || variant.buildType == "amoled") {
       variant.packaging.jniLibs.excludes.add("**/libsignal_jni_testing.so")
       variant.androidResources.ignoreAssetsPatterns.add("libsignal-testing.md")
     }

@@ -60,7 +60,6 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import com.bumptech.glide.Glide
 import com.google.android.material.imageview.ShapeableImageView
@@ -71,6 +70,7 @@ import org.signal.core.ui.compose.Dialogs
 import org.signal.core.ui.compose.DropdownMenus
 import org.signal.core.ui.compose.SignalPreviewWrapper
 import org.signal.core.ui.compose.horizontalGutters
+import org.signal.core.ui.util.ThemeUtil
 import org.signal.emoji.Emojifier
 import org.signal.glide.decryptableuri.DecryptableUri
 import org.thoughtcrime.securesms.R
@@ -493,7 +493,7 @@ private fun StoryThumbnails(row: StoryRow, modifier: Modifier = Modifier) {
       Box(
         modifier = Modifier
           .fillMaxSize()
-          .background(colorResource(R.color.signal_background_primary), RoundedCornerShape(10.dp))
+          .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(10.dp))
       )
     }
 
@@ -545,7 +545,7 @@ private class StoryThumbnailView(
   init {
     scaleType = ScaleType.CENTER_CROP
     shapeAppearanceModel = ShapeAppearanceModel.builder().setAllCornerSizes(cornerRadius).build()
-    setBackgroundColor(ContextCompat.getColor(context, R.color.signal_background_primary))
+    setBackgroundColor(ThemeUtil.getSurfaceColor(context))
     if (isSharedElement) {
       ViewCompat.setTransitionName(this, SHARED_ELEMENT_TRANSITION_NAME)
     }

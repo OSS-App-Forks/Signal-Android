@@ -24,6 +24,7 @@ import org.thoughtcrime.securesms.animation.AnimationCompleteListener;
 import org.thoughtcrime.securesms.components.InputAwareLayout;
 import org.signal.core.models.media.Media;
 import org.signal.core.ui.util.StorageUtil;
+import org.signal.core.ui.util.ThemeUtil;
 
 import java.util.Arrays;
 import java.util.List;
@@ -163,7 +164,7 @@ public class AttachmentKeyboard extends FrameLayout implements InputAwareLayout.
     if (wallpaperEnabled) {
       container.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.wallpaper_compose_background));
     } else {
-      container.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.signal_background_primary));
+      container.setBackgroundColor(ThemeUtil.getSurfaceColor(getContext()));
     }
     buttonAdapter.setWallpaperEnabled(wallpaperEnabled);
   }

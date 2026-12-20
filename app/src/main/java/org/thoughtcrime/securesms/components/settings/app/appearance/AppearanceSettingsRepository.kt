@@ -78,6 +78,7 @@ fun SettingsValues.Theme.toAppearanceTheme(): AppearanceSettingsState.Theme {
     SettingsValues.Theme.SYSTEM -> AppearanceSettingsState.Theme.SYSTEM
     SettingsValues.Theme.LIGHT -> AppearanceSettingsState.Theme.LIGHT
     SettingsValues.Theme.DARK -> AppearanceSettingsState.Theme.DARK
+    SettingsValues.Theme.AMOLED -> AppearanceSettingsState.Theme.AMOLED
   }
 }
 
@@ -86,5 +87,6 @@ fun AppearanceSettingsState.Theme.toSettingsTheme(): SettingsValues.Theme {
     AppearanceSettingsState.Theme.SYSTEM -> SettingsValues.Theme.SYSTEM
     AppearanceSettingsState.Theme.LIGHT -> SettingsValues.Theme.LIGHT
     AppearanceSettingsState.Theme.DARK -> SettingsValues.Theme.DARK
+    AppearanceSettingsState.Theme.AMOLED -> SettingsValues.Theme.AMOLED
   }
 }

@@ -35,7 +35,7 @@
                 android:layout_height="288dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="16dp"
-                android:background="@color/signal_background_primary"
+                android:background="?attr/colorSurface"
                 android:contentDescription="@string/ChatWallpaperFragment__wallpaper_preview_description"
                 android:scaleType="fitXY"
                 app:layout_constraintEnd_toEndOf="parent"

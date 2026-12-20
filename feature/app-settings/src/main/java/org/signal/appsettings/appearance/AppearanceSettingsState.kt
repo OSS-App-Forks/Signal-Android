@@ -28,7 +28,8 @@ data class AppearanceSettingsState(
   enum class Theme {
     SYSTEM,
     LIGHT,
-    DARK
+    DARK,
+    AMOLED
   }
 
   sealed interface LanguageDownloadFailure {

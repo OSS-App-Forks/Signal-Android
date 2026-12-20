@@ -426,6 +426,7 @@
     <string name="preferences__system_default">System default</string>
     <string name="preferences__light_theme">Light</string>
     <string name="preferences__dark_theme">Dark</string>
+    <string name="preferences__amoled_theme">AMOLED black</string>
     <string name="preferences__chat_color_and_wallpaper">Chat color &amp; wallpaper</string>
     <!-- Clickable settings text allowing the user to change the icon visible on their phone\'s home screen. -->
     <string name="preferences__app_icon">App Icon</string>

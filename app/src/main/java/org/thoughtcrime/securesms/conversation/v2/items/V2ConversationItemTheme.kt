@@ -9,6 +9,7 @@ import android.content.Context
 import android.graphics.Color
 import androidx.annotation.ColorInt
 import androidx.core.content.ContextCompat
+import org.signal.core.ui.util.ThemeUtil
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.conversation.ConversationMessage
 import org.thoughtcrime.securesms.conversation.v2.items.V2ConversationItemUtils.isThumbnailAtBottomOfBubble
@@ -92,7 +93,7 @@ class V2ConversationItemTheme(
       if (conversationContext.hasWallpaper()) {
         ContextCompat.getColor(context, R.color.conversation_item_recv_bubble_color_wallpaper)
       } else {
-        ContextCompat.getColor(context, R.color.conversation_item_recv_bubble_color_normal)
+        ThemeUtil.getSurfaceVariantColor(context)
       }
     }
   }

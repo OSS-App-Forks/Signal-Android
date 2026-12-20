@@ -66,6 +66,16 @@ class AppearanceSettingsScreenTest {
   }
 
   @Test
+  fun `AMOLED black is selectable independently of Dark and system theme support`() {
+    setContent(AppearanceSettingsState(theme = AppearanceSettingsState.Theme.DARK, isSystemThemeAvailable = false))
+
+    composeTestRule.onNodeWithTag(AppearanceSettingsTestTags.ROW_THEME).performClick()
+    composeTestRule.onNodeWithText("AMOLED black").performClick()
+
+    assertThat(events).contains(AppearanceSettingsEvent.ThemeSelected(AppearanceSettingsState.Theme.AMOLED))
+  }
+
+  @Test
   fun `the system theme is not offered when the device does not support it`() {
     setContent(AppearanceSettingsState(language = "en", theme = AppearanceSettingsState.Theme.LIGHT, isSystemThemeAvailable = false))
 

@@ -49,6 +49,11 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     const val THREAD_TRIM_ENABLED = "pref_trim_threads"
 
     const val THEME = "settings.theme"
+    private val defaultTheme = when {
+      Environment.IS_AMOLED -> Theme.AMOLED
+      DynamicTheme.systemThemeAvailable() -> Theme.SYSTEM
+      else -> Theme.LIGHT
+    }
     const val MESSAGE_FONT_SIZE = "settings.message.font.size"
     const val PREFER_SYSTEM_EMOJI = "settings.use.system.emoji"
     const val ENTER_KEY_SENDS = "settings.enter.key.sends"
@@ -240,7 +245,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     }
 
   var theme: Theme
-    get() = Theme.deserialize(getNonNullString(THEME, if (DynamicTheme.systemThemeAvailable()) "system" else "light"))
+    get() = Theme.deserialize(getNonNullString(THEME, defaultTheme.serialize()))
     set(value) {
       putString(THEME, value.serialize())
       configurationSettingChanged.postValue(THEME)
@@ -579,7 +584,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     val writer = store.beginWrite()
 
     if (!store.containsKey(THEME)) {
-      writer.putString(THEME, LegacySharedPrefs.getString(context, "pref_theme", if (DynamicTheme.systemThemeAvailable()) "system" else "light"))
+      writer.putString(THEME, LegacySharedPrefs.getString(context, "pref_theme", defaultTheme.serialize()))
     }
     if (!store.containsKey(MESSAGE_FONT_SIZE)) {
       writer.putInteger(MESSAGE_FONT_SIZE, LegacySharedPrefs.getIntegerFromString(context, "pref_message_body_text_size", 16))
@@ -719,7 +724,8 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   enum class Theme(private val value: String) {
     SYSTEM("system"),
     LIGHT("light"),
-    DARK("dark");
+    DARK("dark"),
+    AMOLED("amoled");
 
     fun serialize(): String = value
 

@@ -10,6 +10,7 @@ import android.view.LayoutInflater;
 
 import androidx.annotation.AttrRes;
 import androidx.annotation.ColorInt;
+import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StyleRes;
@@ -26,6 +27,22 @@ public class ThemeUtil {
 
   public static boolean isDarkTheme(@NonNull Context context) {
     return getAttribute(context, R.attr.theme_type, "light").equals("dark");
+  }
+
+  public static boolean isAmoled(@NonNull Context context) {
+    return getThemedBoolean(context, R.attr.signalAmoled);
+  }
+
+  public static @ColorRes int getAppBarColorRes(@NonNull Context context) {
+    return isAmoled(context) ? android.R.color.black : R.color.signal_colorSurface2;
+  }
+
+  public static @ColorInt int getSurfaceColor(@NonNull Context context) {
+    return getThemedColor(context, com.google.android.material.R.attr.colorSurface);
+  }
+
+  public static @ColorInt int getSurfaceVariantColor(@NonNull Context context) {
+    return getThemedColor(context, com.google.android.material.R.attr.colorSurfaceVariant);
   }
 
   public static int getThemedResourceId(@NonNull Context context, @AttrRes int attr) {

@@ -3,6 +3,7 @@ package org.thoughtcrime.securesms;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
@@ -17,6 +18,8 @@ import androidx.core.app.ActivityOptionsCompat;
 import com.google.android.play.core.splitcompat.SplitCompat;
 import org.signal.core.util.logging.Log;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
+import org.thoughtcrime.securesms.keyvalue.SettingsValues;
+import org.thoughtcrime.securesms.keyvalue.SignalStore;
 import org.thoughtcrime.securesms.util.AppStartup;
 import org.signal.core.util.ConfigurationUtil;
 import org.thoughtcrime.securesms.util.WindowUtil;
@@ -32,11 +35,21 @@ import java.util.Objects;
 public abstract class BaseActivity extends AppCompatActivity {
   private static final String TAG = Log.tag(BaseActivity.class);
 
+  private boolean amoled;
+
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     AppStartup.getInstance().onCriticalRenderEventStart();
     logEvent("onCreate()");
+    amoled = SignalStore.settings().getTheme() == SettingsValues.Theme.AMOLED;
+    if (amoled) {
+      getTheme().applyStyle(org.signal.core.ui.R.style.ThemeOverlay_Signal_Amoled, true);
+    }
     EdgeToEdge.enable(this);
+    if (amoled && Build.VERSION.SDK_INT >= 29) {
+      // EdgeToEdge's automatic contrast scrim would tint the black canvas in three-button mode.
+      getWindow().setNavigationBarContrastEnforced(false);
+    }
     super.onCreate(savedInstanceState);
     AppStartup.getInstance().onCriticalRenderEventEnd();
   }
@@ -45,6 +58,11 @@ public abstract class BaseActivity extends AppCompatActivity {
   protected void onResume() {
     super.onResume();
     WindowUtil.initializeScreenshotSecurity(this, getWindow());
+
+    // Dark and AMOLED share MODE_NIGHT_YES, so AppCompat won't refresh activities on the back stack.
+    if (amoled != (SignalStore.settings().getTheme() == SettingsValues.Theme.AMOLED)) {
+      recreate();
+    }
   }
 
   @Override

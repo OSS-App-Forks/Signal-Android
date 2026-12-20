@@ -78,7 +78,7 @@ public class DynamicTheme {
     if (theme == Theme.SYSTEM && systemThemeAvailable()) {
       return isSystemInDarkTheme(context);
     } else {
-      return theme == Theme.DARK;
+      return theme == Theme.DARK || theme == Theme.AMOLED;
     }
   }
 

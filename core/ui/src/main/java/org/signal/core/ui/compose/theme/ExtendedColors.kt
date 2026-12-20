@@ -34,7 +34,9 @@ data class ExtendedColors(
   val colorWarning: Color,
   val colorOnWarning: Color,
   val colorAlert: Color,
-  val colorAlertDisabled: Color
+  val colorAlertDisabled: Color,
+  val colorAppBar: Color = colorSurface2,
+  val dialogSurfaceOverride: Color = Color.Unspecified
 )
 
 val LocalExtendedColors = staticCompositionLocalOf {

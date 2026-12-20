@@ -297,6 +297,7 @@ private val AppearanceSettingsState.Theme.labelRes: Int
     AppearanceSettingsState.Theme.SYSTEM -> R.string.preferences__system_default
     AppearanceSettingsState.Theme.LIGHT -> R.string.preferences__light_theme
     AppearanceSettingsState.Theme.DARK -> R.string.preferences__dark_theme
+    AppearanceSettingsState.Theme.AMOLED -> R.string.preferences__amoled_theme
   }
 
 @PreviewWrapper(SignalPreviewWrapper::class)

@@ -10,7 +10,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.ContextCompat
 import org.signal.core.ui.util.ThemeUtil
 import org.signal.core.ui.util.ViewUtil
 import org.signal.core.util.logging.Log
@@ -140,15 +139,15 @@ class ChatColorPreviewView @JvmOverloads constructor(
       wallpaperDim.alpha = 0f
     }
 
-    val backgroundColor = if (chatWallpaper != null) {
-      R.color.conversation_item_recv_bubble_color_wallpaper
-    } else {
-      R.color.signal_background_secondary
+    val backgroundColor = when {
+      chatWallpaper != null -> context.getColor(R.color.conversation_item_recv_bubble_color_wallpaper)
+      ThemeUtil.isAmoled(context) -> ThemeUtil.getSurfaceVariantColor(context)
+      else -> context.getColor(R.color.signal_background_secondary)
     }
 
     listOf(recv1, recv2).forEach {
       it.bubble.background.colorFilter = PorterDuffColorFilter(
-        ContextCompat.getColor(context, backgroundColor),
+        backgroundColor,
         PorterDuff.Mode.SRC_IN
       )
     }

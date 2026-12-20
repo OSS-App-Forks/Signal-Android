@@ -25,4 +25,19 @@
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
+    <!-- Only the canvas is black. Keep elevated surfaces distinct, even without shadows. -->
+    <style name="ThemeOverlay.Signal.Amoled" parent="">
+        <item name="signalAmoled">true</item>
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="colorSurface">@android:color/black</item>
+        <item name="colorSurfaceDim">@android:color/black</item>
+        <item name="colorSurfaceContainerLowest">@android:color/black</item>
+        <item name="colorSurfaceContainerLow">@color/signal_amoled_colorSurface1</item>
+        <item name="colorSurfaceContainer">@color/signal_amoled_colorSurface2</item>
+        <item name="colorSurfaceContainerHigh">@color/signal_amoled_colorSurface3</item>
+        <item name="colorSurfaceContainerHighest">@color/signal_amoled_colorSurface4</item>
+        <item name="colorSurfaceBright">@color/signal_amoled_colorSurface5</item>
+        <item name="colorSurfaceVariant">@color/signal_amoled_colorSurface4</item>
+    </style>
+
 </resources>

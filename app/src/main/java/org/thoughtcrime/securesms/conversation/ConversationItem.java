@@ -832,7 +832,7 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
   }
 
   private void initializeAttributes() {
-    defaultBubbleColor             = ContextCompat.getColor(context, R.color.conversation_item_recv_bubble_color_normal);
+    defaultBubbleColor             = ThemeUtil.getSurfaceVariantColor(context);
     defaultBubbleColorForWallpaper = ContextCompat.getColor(context, R.color.conversation_item_recv_bubble_color_wallpaper);
   }
 
@@ -990,7 +990,7 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
         footer.setIconColor(ContextCompat.getColor(context, org.signal.core.ui.R.color.signal_colorNeutralVariantInverse));
         footer.setRevealDotColor(ContextCompat.getColor(context, org.signal.core.ui.R.color.signal_colorNeutralVariantInverse));
       } else {
-        bodyBubble.getBackground().setColorFilter(ContextCompat.getColor(context, R.color.signal_background_primary), PorterDuff.Mode.MULTIPLY);
+        bodyBubble.getBackground().setColorFilter(ThemeUtil.getSurfaceColor(context), PorterDuff.Mode.MULTIPLY);
         footer.setTextColor(ContextCompat.getColor(context, R.color.signal_text_secondary));
         footer.setIconColor(ContextCompat.getColor(context, R.color.signal_icon_tint_secondary));
         footer.setRevealDotColor(ContextCompat.getColor(context, R.color.signal_icon_tint_secondary));
